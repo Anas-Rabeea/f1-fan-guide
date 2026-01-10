@@ -25,7 +25,7 @@ public class SwaggerConfig {
                         .contact(new Contact()
                                 .name("F1 Backend Team")
                                 .email("support@f1backend.com")
-                                .url("https://github.com/yourusername")))
+                                .url("https://github.com/Anas-Rabeea")))
                 .addSecurityItem(new SecurityRequirement().addList(securitySchemeName))
                 .components(new io.swagger.v3.oas.models.Components()
                         .addSecuritySchemes(securitySchemeName, new SecurityScheme()

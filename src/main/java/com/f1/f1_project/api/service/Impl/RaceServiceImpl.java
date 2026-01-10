@@ -24,4 +24,10 @@ public class RaceServiceImpl implements RaceService {
     public Optional<Race> getRaceById(Integer id) {
         return raceRepository.findById(id);
     }
+
+    @Override
+    public List<Race> getRacesBySeason(String seasonId) {
+        return List.of();
+        // findAllByYear
+    }
 }

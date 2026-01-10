@@ -5,6 +5,7 @@ import com.f1.f1_project.api.dto.RegisterRequest;
 import com.f1.f1_project.api.entity.user.AppUser;
 import com.f1.f1_project.api.entity.user.Role;
 import com.f1.f1_project.api.repository.AppUserRepository;
+import com.f1.f1_project.api.security.JwtService;
 import com.f1.f1_project.api.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -23,6 +24,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public AuthResponse register(RegisterRequest request) {
+
         if (userRepository.existsByUsername(request.getUsername())) {
             throw new RuntimeException("Username already exists!");
         }
@@ -36,19 +38,26 @@ public class AuthServiceImpl implements AuthService {
 
         userRepository.save(user);
         String token = jwtService.generateToken(user);
-        return new AuthResponse(token, "User registered successfully!");
+        return new AuthResponse(
+                token,
+                "User registered successfully!");
     }
 
     @Override
     public AuthResponse login(AuthRequest request) {
+
+        // set the user to the current securitycontext
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getUsername(), request.getPassword())
         );
 
+
         AppUser user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new RuntimeException("User not found!"));
 
+
         String token = jwtService.generateToken(user);
         return new AuthResponse(token, "Login successful");
+
     }
 }
